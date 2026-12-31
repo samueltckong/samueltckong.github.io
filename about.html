@@ -1,0 +1,20 @@
+---
+layout: default
+title: About
+permalink: /about/
+---
+<div class="dark"><header class="wrap pagehead"><h1>About</h1><p class="intro">{{ site.author.role }}, based in {{ site.author.location }}.</p></header></div>
+<div class="wrap band split">
+  <div><h2>Research</h2></div>
+  <div class="prose">
+    <p>I am a doctoral researcher at CNRS and Aix-Marseille University, working at the intersection of computational biology, network science, and machine learning. My research focuses on integrating multi-omics data to model mitochondrial tissue diversity, biological mechanisms, and disease-associated processes.</p>
+    <p>Research interests include multi-omics integration, network biology, mitochondrial systems biology, biological foundation models, mechanistic interpretability, and interpretable machine learning.</p>
+    <p><a href="{{ '/research/' | relative_url }}">Publications and research</a></p>
+  </div>
+</div>
+<div class="tint"><div class="wrap band split">
+  <div><h2>Awards</h2></div>
+  <ol class="log">{% for a in site.data.awards %}<li><span>{{ a.year }}</span><div><h3>{{ a.title }}</h3><p>{{ a.detail }}</p></div></li>{% endfor %}</ol>
+</div></div>
+<div class="wrap band split"><div><h2>Academic service</h2></div><div class="prose"><p>Open-source contributor to Cohere Labs and ML Collective.</p></div></div>
+<div class="wrap band split" id="contact"><div><h2>Contact</h2></div><div class="prose"><p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a><br><a href="{{ site.author.github }}">GitHub</a><br><a href="{{ site.author.linkedin }}">LinkedIn</a></p></div></div>

@@ -1,0 +1,6 @@
+<a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>All posts</a>
+{%- for t in site.data.topics limit: 3 %}{% assign u = '/topics/' | append: t.slug | append: '/' %}
+<a href="{{ u | relative_url }}"{% if page.url == u %} aria-current="page"{% endif %}>{{ t.name }}</a>
+{%- endfor %}
+<a href="{{ '/research/' | relative_url }}"{% if page.url == '/research/' %} aria-current="page"{% endif %}>Research</a>
+<a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>

@@ -1,0 +1,8 @@
+---
+layout: default
+---
+{% assign t = site.data.topics | where: 'slug', page.topic | first %}{% assign posts = site.posts | where: 'topic', page.topic %}{% assign work = site.research | where: 'topic', page.topic | sort: 'order' %}
+<div class="dark"><header class="wrap pagehead"><h1>{{ page.title }}</h1><p class="intro">{{ t.blurb }}</p></header></div>
+{% if posts.size > 0 %}<section class="wrap band"><div class="sec"><h2>Posts</h2></div><div class="grid">{% for p in posts %}{% include card.html item=p %}{% endfor %}</div></section>{% endif %}
+{% if work.size > 0 %}<section class="wrap band"><div class="sec"><h2>Research</h2><a href="{{ '/research/' | relative_url }}">All research</a></div><div class="grid">{% for p in work %}{% include card.html item=p %}{% endfor %}</div></section>{% endif %}
+{% assign n = posts.size | plus: work.size %}{% if n == 0 %}<section class="wrap band"><p>Nothing here yet. <a href="{{ '/research/' | relative_url }}">See the research</a> in the meantime.</p></section>{% endif %}
