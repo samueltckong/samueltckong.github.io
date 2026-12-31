@@ -1,0 +1,12 @@
+- slug: machine-learning
+  name: Machine learning
+  blurb: Models, compression and what happens when you fine-tune.
+- slug: computational-biology
+  name: Computational biology
+  blurb: Multi-omics integration, networks and mitochondria.
+- slug: interpretability
+  name: Interpretability
+  blurb: Opening up language models, clinical and genomic.
+- slug: digital-health
+  name: Digital health
+  blurb: Conversational agents and healthcare systems.

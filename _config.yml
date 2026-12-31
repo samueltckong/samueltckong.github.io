@@ -1,0 +1,37 @@
+title: Samuel Kong
+description: >-
+  Doctoral researcher in graph learning for biology. Research, notes and
+  technical writing on computational biology, network science and machine learning.
+url: "https://samueltckong.github.io"
+baseurl: ""
+lang: en
+author:
+  name: Samuel Kong
+  role: Doctoral Researcher in Graph Learning for Biology
+  location: Marseille, France
+  email: samuelkongwork@gmail.com
+  github: https://github.com/samueltckong
+  linkedin: https://www.linkedin.com/in/samueltckong/
+
+permalink: /blog/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+highlighter: rouge
+
+theme: null # every style is in assets/site.css
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  research:
+    output: false
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor]

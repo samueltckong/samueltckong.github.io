@@ -1,0 +1,9 @@
+---
+layout: default
+title: Research
+permalink: /research/
+---
+<div class="dark"><header class="wrap pagehead"><h1>Publications and research</h1><p class="intro">Multi-omics integration, network biology and interpretable machine learning.</p></header></div>
+<section class="wrap band papers">{% assign work = site.research | sort: 'order' %}{% for p in work %}{% assign slug = p.path | split: '/' | last | remove: '.md' %}{% assign t = site.data.topics | where: 'slug', p.topic | first %}
+<article id="{{ slug }}"><img src="{{ '/assets/covers/' | append: p.cover | append: '.svg' | relative_url }}" alt="" width="1200" height="630"><div><a class="tag" href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">{{ t.name }}</a><h2>{{ p.title }}</h2><p class="meta">{{ p.status }}</p>{{ p.content }}{% if p.link %}<a class="more" href="{{ p.link }}">Read the paper</a>{% endif %}</div></article>{% endfor %}
+</section>

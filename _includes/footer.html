@@ -1,0 +1,9 @@
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}<span>Blog</span></a><p>{{ site.author.role }}<br>{{ site.author.location }}</p></div>
+    <div><h2>Topics</h2>{% for t in site.data.topics %}<a href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">{{ t.name }}</a>{% endfor %}</div>
+    <div><h2>Site</h2><a href="{{ '/blog/' | relative_url }}">All posts</a><a href="{{ '/research/' | relative_url }}">Research</a><a href="{{ '/about/' | relative_url }}">About</a></div>
+    <div><h2>Elsewhere</h2><a href="{{ site.author.github }}">GitHub</a><a href="{{ site.author.linkedin }}">LinkedIn</a><a href="mailto:{{ site.author.email }}">Email</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></div>
+  </div>
+  <p class="wrap legal">© {{ site.time | date: '%Y' }} {{ site.author.name }}</p>
+</footer>
