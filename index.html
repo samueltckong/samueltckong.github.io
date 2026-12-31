@@ -4,11 +4,11 @@ layout: default
 {% comment %} The four newest things lead: posts first, research fills the rest until there are enough posts. {% endcomment %}
 {% assign work = site.research | sort: 'order' %}{% assign items = site.posts | concat: work %}
 <div class="dark"><div class="wrap hero">
-  <header><h1>{{ site.title }}</h1><p>{{ site.author.role }} at CNRS and Aix-Marseille University. I write about computational biology, network science and machine learning.</p></header>
+  <header><h1>Latest</h1><p>{{ site.author.role }} at CNRS and Aix-Marseille University. I write about computational biology, network science and machine learning.</p></header>
   {% assign first = items | first %}{% include card.html item=first class='lead' %}
   <div class="side">{% for i in items offset: 1 limit: 3 %}{% include card.html item=i class='row' %}{% endfor %}</div>
 </div></div>
-{% if site.posts.size > 4 %}<section class="wrap band"><div class="sec"><h2>Latest</h2><a href="{{ '/blog/' | relative_url }}">All posts</a></div><div class="grid">{% for p in site.posts offset: 4 limit: 6 %}{% include card.html item=p %}{% endfor %}</div></section>{% endif %}
+{% if site.posts.size > 4 %}<section class="wrap band"><div class="sec"><h2>More posts</h2><a href="{{ '/blog/' | relative_url }}">All posts</a></div><div class="grid">{% for p in site.posts offset: 4 limit: 6 %}{% include card.html item=p %}{% endfor %}</div></section>{% endif %}
 {% assign used = 4 | minus: site.posts.size %}{% if used < 0 %}{% assign used = 0 %}{% endif %}{% if used < work.size %}<section class="wrap band"><div class="sec"><h2>Research</h2><a href="{{ '/research/' | relative_url }}">All research</a></div><div class="grid">{% for p in work offset: used limit: 3 %}{% include card.html item=p %}{% endfor %}</div></section>{% endif %}
 <section class="tint"><div class="wrap band split">
   <div><h2>Awards</h2><p>Grants, scholarships and prizes.</p><a class="more" href="{{ '/about/' | relative_url }}">More about me</a></div>
